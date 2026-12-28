@@ -73,21 +73,4 @@ flowchart LR
 
 **External power stage:** The linear MOSFET is an [IXTP15N50L2](https://www.digikey.com/en/products/detail/littelfuse-ixys/IXTP15N50L2/2117346), mounted on a heatsink outside the circuitry represented by these boards; its gate connects to the controller. This part identification was supplied separately and is not shown as a placed component in either current schematic or PCB. The top-board Q1 is a 2N7000, not the external device. Verify all MOSFET terminal connections, electrical ratings, heatsink isolation, and thermal design.
 
-## Engineering checks before fabrication or power-up
-
-1. Perform a qualified mains-safety review: identify all mains-referenced and isolated domains, applicable protection and fuse requirements, creepage and clearance, relay contact ratings, enclosure isolation, and thermal conditions.
-2. Verify component selection and ratings, including resistor power and voltage, capacitor voltage and safety class, relay coils and inductive-load ratings, connector ratings, and the actual HLK-5M05 and PC817 parts. In particular, R15's wattage is not specified.
-3. Verify both MCP6001U supply connections against the selected device datasheet; do not assume a `12V`-labelled net is suitable for the op-amp. Check the PC817 drive, zener dissipation, relay coil drive and suppression, and the 74LVC1G74 package and pinout.
-4. Run KiCad ERC and DRC on both projects, investigate violations, and compare the schematic netlists with the PCB connectivity. The existing inventory does not claim these checks have passed.
-5. Verify the board-to-board pinout and physical orientation, external connector assignments, mounting features, and enclosure fit. Document and review the external MOSFET connections and heatsink before attempting a complete system design or test.
-
-## Suggested repository improvements
-
-- Add a reviewed BOM with exact manufacturer part numbers, ratings, tolerances, approved substitutions, and an explicit distinction between board-mounted and external parts.
-- Document the complete system schematic, external motor power stage, remote receiver, and verified connector pinouts, including pin 1, signal direction, voltage domains, and mating hardware.
-- Record the intended behavior and test results for speed steps, direction, light functions, startup, fault conditions, and sounder feedback.
-- Resolve the LS1 schematic/PCB value mismatch and document the intended manufacturing meaning of the bottom-board circular graphic features.
-- Record the KiCad version and board revisions; add reviewed ERC/DRC reports, schematic PDFs, and fabrication outputs when the design is ready for release.
-- Review tracked local KiCad state and temporary lock files, and add appropriate ignore rules for generated or machine-specific files.
-
 These are recommendations, not completed design changes or safety approvals.
