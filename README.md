@@ -72,5 +72,3 @@ flowchart LR
 - **Load switching:** Bottom-board K1, K2, and K3 are labelled `Fan`, `Light`, and `Direction`. These relay names indicate their intended switching roles, but their exact coil voltage, contact ratings, wiring, and motor-load suitability are not specified by the generic footprints.
 
 **External power stage:** The linear MOSFET is an [IXTP15N50L2](https://www.digikey.com/en/products/detail/littelfuse-ixys/IXTP15N50L2/2117346), mounted on a heatsink outside the circuitry represented by these boards; its gate connects to the controller. This part identification was supplied separately and is not shown as a placed component in either current schematic or PCB. The top-board Q1 is a 2N7000, not the external device. Verify all MOSFET terminal connections, electrical ratings, heatsink isolation, and thermal design.
-
-These are recommendations, not completed design changes or safety approvals.
